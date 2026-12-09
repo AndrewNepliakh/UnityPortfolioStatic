@@ -503,3 +503,271 @@ ul.summary-text {
 [hidden] {
     display: none !important;
 }
+
+/* Projects */
+
+.projects {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    gap: 15px;
+}
+
+/* Project Category */
+
+.project-category {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+}
+
+.project-category-title {
+    margin: 0;
+    font-weight: 700;
+    font-size: 21px;
+    color: var(--text-primary-color);
+}
+
+/* Project Card */
+
+.project-card {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    gap: 16px;
+    padding: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.1s ease-out;
+}
+
+.project-card:hover {
+    background-color: var(--plask-color-hover);
+    transition: none;
+}
+
+.project-description-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 7px;
+}
+
+.project-card-project-name {
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--text-primary-color);
+    line-height: normal;
+}
+
+.project-card-platform {
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--text-secondary-color);
+}
+
+.project-card-description {
+    font-weight: 400;
+    font-size: 16px;
+    color: var(--text-primary-color);
+}
+
+.project-card-project-link {
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--text-secondary-color);
+}
+
+.project-card-platform,
+.project-card-description,
+.project-card-project-link {
+    line-height: normal;
+}
+
+.project-image {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    border-radius: var(--plask-border-radius);
+}
+
+@media (max-width: 600px) {
+    .project-card {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .project-image {
+        width: 80px;
+        height: 80px;
+    }
+
+    .project-description-container {
+        min-width: 0;
+    }
+}
+
+/* Skills */
+
+.skills {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    gap: 15px;
+}
+
+/* Skill Category */
+
+.skill-category {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+}
+
+.category-title {
+    margin: 0;
+    font-weight: 700;
+    font-size: 21px;
+    color: var(--text-primary-color);
+}
+
+/* Skill Tags */
+
+.skill-tags {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    height: auto;
+    gap: 8px;
+}
+
+.skill-tag {
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    white-space: nowrap;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: 43px;
+    gap: 11px;
+    padding: 11px;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--text-primary-color);
+}
+
+/* Contacts */
+
+.contacts {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    gap: 15px;
+}
+
+/* Contact Card */
+
+.contact-card {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    gap: 29px;
+    padding: 16px;
+    align-items: center;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    text-align: left;
+    font-family: inherit;
+    transition: background-color 0.1s ease-out;
+}
+
+.contact-card:hover {
+    background-color: var(--plask-color-hover);
+}
+
+.contact-card-info {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    gap: 5px;
+}
+
+.content-card-title {
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--text-primary-color);
+}
+
+.content-card-value {
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--text-secondary-color);
+    overflow-wrap: anywhere;
+}
+
+.copy-text {
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--text-transparent-color);
+    flex-shrink: 0;
+}
+
+.contact-card:hover .copy-text {
+    color: var(--text-primary-color);
+}
+
+.contact-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    color: var(--text-primary-color);
+}
+
+.contact-card .link-icon {
+    align-self: center;
+    flex-shrink: 0;
+}
+
+.contact-card:hover .link-icon {
+    background-color: var(--text-primary-color);
+}
+
+@media (max-width: 600px) {
+    .contact-card {
+        gap: 29px;
+        padding: 12px;
+    }
+
+    .content-card-value {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 390px) {
+    .contact-card {
+        gap: 14px;
+        padding: 10px;
+    }
+
+    .content-card-value {
+        font-size: 12px;
+    }
+
+    .contact-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .copy-text {
+        font-size: 10px;
+    }
+}
