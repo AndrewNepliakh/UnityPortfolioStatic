@@ -348,6 +348,11 @@ main {
     color: #293746;
 }
 
+.summary-text h3 {
+    margin-top: 4px;
+    margin-bottom: 6px;
+}
+
 ul.summary-text {
     margin-top: 0;
     margin-bottom: 16px;
@@ -739,6 +744,10 @@ ul.summary-text {
 
 .contact-card:hover .link-icon {
     background-color: var(--text-primary-color);
+}
+
+#about-description {
+    white-space: pre-line;
 }
 
 @media (max-width: 600px) {
