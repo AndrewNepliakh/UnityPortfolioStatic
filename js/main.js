@@ -20,29 +20,6 @@ window.addEventListener("hashchange", updateNavigation);
 
 updateNavigation();
 
-const copyButtons = document.querySelectorAll("[data-copy]");
-
-copyButtons.forEach(button => {
-    button.addEventListener("click", async () => {
-        const value = button.dataset.copy;
-        const copyText = button.querySelector(".copy-text");
-
-        try {
-            await navigator.clipboard.writeText(value);
-            copyText.textContent = "COPIED";
-        } catch (error) {
-            copyText.textContent = "FAILED";
-            console.error(error);
-        }
-
-        clearTimeout(button.copyTimeout);
-
-        button.copyTimeout = setTimeout(() => {
-            copyText.textContent = "COPY";
-        }, 1500);
-    });
-});
-
 
 function renderDescription(description) {
     const container = document.querySelector("#about-description");
@@ -111,5 +88,88 @@ async function loadAbout() {
 }
 
 loadAbout();
+
+
+async function loadContacts() {
+    const response = await fetch(`${apiUrl}/api/contacts`);
+    const contacts = await response.json();
+
+    const container = document.querySelector("#contacts-container");
+
+    container.replaceChildren();
+
+    contacts.forEach(contact => {
+
+        const cardContainer = document.createElement("div");
+        cardContainer.className = "contact-card-container";
+        
+        const card = document.createElement(
+            contact.action === 0 ? "button" : "a"
+        );
+
+        card.className = "contact-card plask";
+
+        if (contact.action === 0) {
+            card.type = "button";
+            card.dataset.copy = contact.value;
+        } else {
+            card.href = contact.url;
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+        }
+
+        const icon = document.createElement("img");
+        icon.className = "contact-icon";
+        icon.src = contact.iconUrl;
+        icon.alt = contact.name;
+
+        const info = document.createElement("div");
+        info.className = "contact-card-info";
+
+        const title = document.createElement("span");
+        title.className = "content-card-title";
+        title.textContent = contact.name;
+
+        const value = document.createElement("span");
+        value.className = "content-card-value";
+        value.textContent = contact.value;
+
+        const action = document.createElement("span");
+        action.className = contact.action === 0
+            ? "copy-text"
+            : "link-icon";
+
+        action.textContent = contact.action === 0 ? "COPY" : "";
+
+        info.append(title, value);
+        card.append(icon, info, action);
+
+        cardContainer.appendChild(card);
+        container.appendChild(cardContainer);
+    });
+
+    container.querySelectorAll("[data-copy]").forEach(button => {
+        button.addEventListener("click", async () => {
+            const copyText = button.querySelector(".copy-text");
+
+            try {
+                await navigator.clipboard.writeText(button.dataset.copy);
+                copyText.textContent = "COPIED";
+            } catch (error) {
+                copyText.textContent = "FAILED";
+                console.error(error);
+            }
+
+            clearTimeout(button.copyTimeout);
+
+            button.copyTimeout = setTimeout(() => {
+                copyText.textContent = "COPY";
+            }, 1500);
+        });
+    });
+}
+
+loadContacts();
+
 
 

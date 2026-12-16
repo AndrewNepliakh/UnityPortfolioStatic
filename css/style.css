@@ -679,6 +679,13 @@ ul.summary-text {
 
 /* Contact Card */
 
+#contacts-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+}
+
 .contact-card {
     display: flex;
     flex-direction: row;
@@ -692,6 +699,7 @@ ul.summary-text {
     text-align: left;
     font-family: inherit;
     transition: background-color 0.1s ease-out;
+    line-height: 1.5;
 }
 
 .contact-card:hover {
